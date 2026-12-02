@@ -36,25 +36,32 @@ of this file.
 
 ## Purpose
 
-`heat_equation` demonstrates the workflow this repository sets up, from a
-written requirement to tested code. It provides one small function that
-scores simulated streamflow against observed streamflow. Its audience is
-developers learning that workflow, who can use it as a reference for how a
-requirement, its code, and its tests fit together.
+`heat_equation` simulates heat flow through a solid, uniform, square plate
+whose left edge is held at a fixed temperature. A numerical solver computes
+the plate's temperature over time, and an interactive web interface lets the
+user set the parameters, boundary condition, and initial condition, run the
+simulation, and watch an animation of the result. Its audience is students
+and educators exploring the heat equation.
 
 ## Scope
 
 ### In scope
 
-- Computing the Nash-Sutcliffe efficiency for one simulated series and one
-  observed series.
-- Validating inputs and reporting invalid ones with clear errors.
+- Solving the 2D heat equation on a square plate of fixed size, with the
+  left edge at a user-chosen temperature and the other edges at the initial
+  temperature.
+- Validating inputs and reporting invalid ones with clear errors, including
+  timesteps that would make the numerical scheme unstable.
+- A Panel interface that sets the parameters and runs the simulation, and a
+  Plotly animation of the results. These will be specified in later
+  requirements.
 
 ### Non-goals
 
-- Other evaluation metrics, such as the Kling-Gupta efficiency.
-- Batched or multi-dimensional inputs, such as many series at once.
-- Handling missing values. Inputs with `nan` are rejected, not skipped.
+- Other plate shapes or sizes, non-uniform materials, or 3D geometry.
+- Other boundary conditions, such as insulated edges, heat flux, or
+  temperatures that change over time.
+- Running the simulation in real time.
 - Reading or writing data files.
 
 ## Requirements
@@ -62,36 +69,83 @@ requirement, its code, and its tests fit together.
 Each requirement has an ID, a short title, a description, an interface when it
 adds public code, and acceptance criteria.
 
-### REQ-001-NSE: Compute the Nash-Sutcliffe efficiency
+### REQ-001-NSE: Compute the Nash-Sutcliffe efficiency (withdrawn)
 
-- **Description:** Provide a function that scores simulated streamflow
-  against observed streamflow using the Nash-Sutcliffe efficiency (NSE).
+Withdrawn: this was the template's example requirement and does not apply
+to this project. The example code in `heat_equation.metrics` will be removed
+in a later change.
+
+### REQ-002-SOLVER: Solve the 2D heat equation on a square plate
+
+- **Description:** Provide a function that computes the temperature of a
+  solid, uniform, square plate over time by solving the 2D heat equation,
+  dT/dt = alpha * (d2T/dx2 + d2T/dy2), where T is temperature, t is time,
+  and alpha is the material's thermal diffusivity. The plate is 0.1 m on
+  each side. The entire left edge, including its two corners, is held at
+  the left boundary temperature from time 0. The rest of the top, bottom,
+  and right edges is held at the initial temperature. The interior starts
+  at the initial temperature. The solver uses the explicit forward-time,
+  centered-space (FTCS) finite-difference scheme, vectorized with NumPy.
 - **Interface:**
-  - Module: `heat_equation.metrics`
+  - Module: `heat_equation.solver`
   - Signature:
-    `nash_sutcliffe_efficiency(simulated: ArrayLike, observed: ArrayLike) -> float`
-  - Inputs: `simulated` and `observed`, array-like series of streamflow in
-    the same unit, of any flow unit.
-  - Returns: the NSE, a dimensionless value from negative infinity to 1.
-    The value is float-compatible: an instance of Python's `float`, such
-    as `float` itself or `numpy.float64`.
-  - Raises `ValueError` if either input is not one-dimensional, the lengths
-    differ, the inputs are empty, any value is not finite, or the
-    observations are constant.
+    `solve_heat_equation(*, grid_spacing_x: float, grid_spacing_y: float,
+    timestep: float, total_time: float, output_interval: float,
+    diffusivity: float, left_boundary_temperature: float,
+    initial_temperature: float) -> SimulationResult`
+  - Inputs: `grid_spacing_x` and `grid_spacing_y` in meters; `timestep`,
+    `total_time`, and `output_interval` (the simulated time between saved
+    frames) in seconds; `diffusivity` in square meters per second;
+    `left_boundary_temperature` and `initial_temperature` in degrees
+    Celsius.
+  - Returns: `SimulationResult`, a frozen dataclass with these fields:
+    - `times`: simulated time of each saved frame, in seconds, with shape
+      `(frames,)`.
+    - `x` and `y`: node positions in meters, from 0 to 0.1 inclusive.
+    - `temperature`: temperature at each node in degrees Celsius, with
+      shape `(frames, len(y), len(x))`.
+  - Raises `ValueError` if:
+    - any input is not finite;
+    - a grid spacing, the timestep, the total time, the output interval,
+      or the diffusivity is not positive;
+    - a grid spacing does not divide 0.1 m into a whole number of cells;
+    - the output interval is not a whole multiple of the timestep, or the
+      total time is not a whole multiple of the output interval;
+    - the timestep is above the stability limit, that is, when
+      `diffusivity * timestep * (1 / grid_spacing_x**2 + 1 /
+      grid_spacing_y**2) > 1/2`. The message states the largest stable
+      timestep.
+    "Whole" allows for floating-point rounding.
 - **Acceptance criteria:**
-  - A perfect simulation returns 1.0.
-  - A simulation equal to the observed mean returns 0.0.
-  - Constant observations raise `ValueError`.
+  - `times` runs from 0 to `total_time` in steps of `output_interval`.
+  - The first frame is the initial condition: the left edge at the left
+    boundary temperature and every other node at the initial temperature.
+  - Every edge node keeps its boundary temperature in every frame.
+  - When the left boundary and initial temperatures are equal, every node
+    of every frame equals that temperature.
+  - Every temperature lies between the initial and left boundary
+    temperatures.
+  - With 21 nodes on each side, after a run long enough to reach steady
+    state (`total_time` of at least 3 * 0.1**2 / `diffusivity`):
+    - the plate center is at `initial_temperature + (left_boundary_temperature
+      - initial_temperature) / 4`, to within 1e-6 of the temperature
+      difference;
+    - every interior node matches the analytic steady-state solution
+      (a Fourier series) to within 1% of the temperature difference.
   - Each invalid input listed under Raises produces `ValueError`.
-  - The return value is an instance of Python's `float`.
 
 ## Constraints
 
 - Python 3.13 or newer.
-- NumPy is the only runtime dependency.
+- The solver depends only on NumPy. The interface and visualization will
+  add Panel and Plotly as runtime dependencies.
 - Development environments are supported on `linux-64` only, for now.
 - Licensed under the Apache License 2.0.
 
 ## Open design questions
 
-- None at this time.
+- The interface (Panel) and visualization (Plotly) requirements, including
+  the material presets for diffusivity and the playback speed of the
+  animation.
+- Whether to set a measurable speed target for the solver, such as a grid
+  size, step count, and time limit.
