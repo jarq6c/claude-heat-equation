@@ -1,16 +1,18 @@
-# claude-python-template
+# claude-heat-equation
 
-[![CI](https://github.com/jarq6c/claude-python-template/actions/workflows/ci.yml/badge.svg)](https://github.com/jarq6c/claude-python-template/actions/workflows/ci.yml)
-[![Docs](https://github.com/jarq6c/claude-python-template/actions/workflows/docs.yml/badge.svg)](https://jarq6c.github.io/claude-python-template/)
+[![CI](https://github.com/jarq6c/claude-heat-equation/actions/workflows/ci.yml/badge.svg)](https://github.com/jarq6c/claude-heat-equation/actions/workflows/ci.yml)
+[![Docs](https://github.com/jarq6c/claude-heat-equation/actions/workflows/docs.yml/badge.svg)](https://jarq6c.github.io/claude-heat-equation/)
 
-A template for Python projects developed with [Claude Code](https://code.claude.com/docs).
-It sets up a review-gated workflow: Claude proposes each change, the developer
-reviews it on GitHub, and nothing moves forward without approval.
+`heat_equation` is a Python package that solves the heat equation. This
+description is a placeholder until `SPEC.md` defines the project's
+requirements.
 
-The template ships with a small working example, `example_package`, which
-computes the Nash-Sutcliffe efficiency of simulated streamflow. It shows one
-requirement carried from `SPEC.md` through code, tests, CI, and published
-documentation: <https://jarq6c.github.io/claude-python-template/>.
+The project was created from a template for Python projects developed with
+[Claude Code](https://code.claude.com/docs), which sets up a review-gated
+workflow: Claude proposes each change, the developer reviews it on GitHub,
+and nothing moves forward without approval. For now the package still holds
+the template's example, which computes the Nash-Sutcliffe efficiency of
+simulated streamflow. Documentation: <https://jarq6c.github.io/claude-heat-equation/>.
 
 ## What's included
 
@@ -22,7 +24,7 @@ documentation: <https://jarq6c.github.io/claude-python-template/>.
 | `.claude/settings.json` | Claude Code permission rules and hooks (see below). |
 | `pyproject.toml` | Package metadata, the pixi environments and tasks, and tool settings. |
 | `pixi.lock` | Exact versions of every package in the development environment. |
-| `src/example_package/` | The example package. |
+| `src/heat_equation/` | The example package. |
 | `tests/` | Tests for the example package, mapped to the acceptance criteria in `SPEC.md`. |
 | `mkdocs.yml`, `docs/` | The documentation site, built with Zensical. API pages come from docstrings. |
 | `.github/workflows/` | `ci.yml` runs the checks and builds the docs on every pull request. `docs.yml` publishes the docs to GitHub Pages from `main`. |
@@ -149,14 +151,14 @@ for example `"Read(./**/.env)"` or `"Read(./**/*.pem)"`.
       `your_package`:
 
       ```bash
-      git mv src/example_package src/your_package
+      git mv src/heat_equation src/your_package
       ```
 
    2. Replace every remaining mention, including those in `pyproject.toml`,
       the tests, `docs/`, `mkdocs.yml`, and `SPEC.md`. This lists them:
 
       ```bash
-      git grep -n example_package -- ':!pixi.lock'
+      git grep -n heat_equation -- ':!pixi.lock'
       ```
 
    3. Replace the links to this template's repository, such as the badges
@@ -218,7 +220,7 @@ requests, so it needs access to your repository:
 new project needs it, and it walks through the whole workflow, from issue to
 merged pull request. For example:
 
-> Rename `example_package` to `flow_metrics`, following the rename steps in
+> Rename `heat_equation` to `flow_metrics`, following the rename steps in
 > README.md.
 
 After that, start on your own project:

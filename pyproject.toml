@@ -3,12 +3,12 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "example_package"
+name = "heat_equation"
 dynamic = ["version"]
 description = "Example package for the Claude Code Python project template."
 readme = "README.md"
 authors = [
-    { name = "Author Name", email = "author@email.com" },
+    { name = "Jason Regina", email = "jason.regina@noaa.gov" },
 ]
 license = "Apache-2.0"
 license-files = ["LICENSE"]
@@ -18,7 +18,9 @@ classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Education",
     "Intended Audience :: Science/Research",
-    "Topic :: Scientific/Engineering :: Hydrology",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Topic :: Scientific/Engineering :: Visualization",
     "Operating System :: POSIX :: Linux",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.13",
@@ -26,22 +28,22 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/jarq6c/claude-python-template"
-Documentation = "https://jarq6c.github.io/claude-python-template"
-Repository = "https://github.com/jarq6c/claude-python-template"
-"Bug Tracker" = "https://github.com/jarq6c/claude-python-template/issues"
+Homepage = "https://github.com/jarq6c/claude-heat-equation"
+Documentation = "https://jarq6c.github.io/claude-heat-equation"
+Repository = "https://github.com/jarq6c/claude-heat-equation"
+"Bug Tracker" = "https://github.com/jarq6c/claude-heat-equation/issues"
 
 [tool.hatch.version]
 # The version is written once, in the package itself. The pattern matches the
 # annotated assignment that STYLE.md requires.
-path = "src/example_package/__init__.py"
+path = "src/heat_equation/__init__.py"
 pattern = '^__version__: str = "(?P<version>[^"]+)"'
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/example_package"]
+packages = ["src/heat_equation"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src/example_package", "tests", "README.md", "LICENSE"]
+include = ["src/heat_equation", "tests", "README.md", "LICENSE"]
 
 # ---------------------------------------------------------------------------
 # Pixi workspace: development environments and tasks.
@@ -56,7 +58,7 @@ python = "3.13.*"
 numpy = ">=2.1"
 
 [tool.pixi.pypi-dependencies]
-example_package = { path = ".", editable = true }
+heat_equation = { path = ".", editable = true }
 
 [tool.pixi.feature.dev.dependencies]
 black = "*"
@@ -107,7 +109,7 @@ src_paths = ["src", "tests"]
 testpaths = ["tests"]
 addopts = [
     "--strict-markers",
-    "--cov=example_package",
+    "--cov=heat_equation",
     "--cov-report=term-missing",
     "--cov-fail-under=90",
 ]
