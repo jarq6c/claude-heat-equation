@@ -1,0 +1,29 @@
+site_name: example_package
+site_description: Example package for the Claude Code Python project template.
+site_url: https://jarq6c.github.io/claude-python-template/
+repo_url: https://github.com/jarq6c/claude-python-template
+
+theme:
+  name: material
+  features:
+    - content.code.copy
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            docstring_style: numpy
+            show_source: true
+            show_signature_annotations: true
+
+markdown_extensions:
+  - admonition
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+nav:
+  - Home: index.md
+  - API reference: api.md
