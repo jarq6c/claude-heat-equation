@@ -1,3 +1,3 @@
 # API reference
 
-::: example_package.metrics
+::: heat_equation.metrics

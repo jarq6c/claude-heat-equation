@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "example_package"
+name = "heat_equation"
 dynamic = ["version"]
 description = "Example package for the Claude Code Python project template."
 readme = "README.md"
@@ -34,14 +34,14 @@ Repository = "https://github.com/jarq6c/claude-python-template"
 [tool.hatch.version]
 # The version is written once, in the package itself. The pattern matches the
 # annotated assignment that STYLE.md requires.
-path = "src/example_package/__init__.py"
+path = "src/heat_equation/__init__.py"
 pattern = '^__version__: str = "(?P<version>[^"]+)"'
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/example_package"]
+packages = ["src/heat_equation"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src/example_package", "tests", "README.md", "LICENSE"]
+include = ["src/heat_equation", "tests", "README.md", "LICENSE"]
 
 # ---------------------------------------------------------------------------
 # Pixi workspace: development environments and tasks.
@@ -56,7 +56,7 @@ python = "3.13.*"
 numpy = ">=2.1"
 
 [tool.pixi.pypi-dependencies]
-example_package = { path = ".", editable = true }
+heat_equation = { path = ".", editable = true }
 
 [tool.pixi.feature.dev.dependencies]
 black = "*"
@@ -107,7 +107,7 @@ src_paths = ["src", "tests"]
 testpaths = ["tests"]
 addopts = [
     "--strict-markers",
-    "--cov=example_package",
+    "--cov=heat_equation",
     "--cov-report=term-missing",
     "--cov-fail-under=90",
 ]

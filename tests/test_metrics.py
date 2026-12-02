@@ -1,10 +1,10 @@
-"""Tests for example_package.metrics, covering REQ-001-NSE in SPEC.md."""
+"""Tests for heat_equation.metrics, covering REQ-001-NSE in SPEC.md."""
 
 import numpy as np
 import pytest
 from numpy.typing import NDArray
 
-from example_package.metrics import nash_sutcliffe_efficiency
+from heat_equation.metrics import nash_sutcliffe_efficiency
 
 # ---------------------------------------------------------------------------
 # Acceptance criteria 1 and 2, plus other known values
