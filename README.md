@@ -10,9 +10,8 @@ requirements.
 The project was created from a template for Python projects developed with
 [Claude Code](https://code.claude.com/docs), which sets up a review-gated
 workflow: Claude proposes each change, the developer reviews it on GitHub,
-and nothing moves forward without approval. For now the package still holds
-the template's example, which computes the Nash-Sutcliffe efficiency of
-simulated streamflow. Documentation: <https://jarq6c.github.io/claude-heat-equation/>.
+and nothing moves forward without approval. Documentation:
+<https://jarq6c.github.io/claude-heat-equation/>.
 
 ## What's included
 
@@ -24,8 +23,8 @@ simulated streamflow. Documentation: <https://jarq6c.github.io/claude-heat-equat
 | `.claude/settings.json` | Claude Code permission rules and hooks (see below). |
 | `pyproject.toml` | Package metadata, the pixi environments and tasks, and tool settings. |
 | `pixi.lock` | Exact versions of every package in the development environment. |
-| `src/heat_equation/` | The example package. |
-| `tests/` | Tests for the example package, mapped to the acceptance criteria in `SPEC.md`. |
+| `src/heat_equation/` | The package: the heat equation solver and shared constants. |
+| `tests/` | Tests for the package, mapped to the acceptance criteria in `SPEC.md`. |
 | `mkdocs.yml`, `docs/` | The documentation site, built with Zensical. API pages come from docstrings. |
 | `.github/workflows/` | `ci.yml` runs the checks and builds the docs on every pull request. `docs.yml` publishes the docs to GitHub Pages from `main`. |
 | `.github/rulesets/protect-main.json` | A branch ruleset for `main` that you import once (see [Protecting `main`](#protecting-main)). |

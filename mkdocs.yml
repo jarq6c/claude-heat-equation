@@ -1,5 +1,5 @@
 site_name: heat_equation
-site_description: Example package for the Claude Code Python project template.
+site_description: Simulate heat flow through a square plate with the 2D heat equation.
 site_url: https://jarq6c.github.io/claude-heat-equation/
 repo_url: https://github.com/jarq6c/claude-heat-equation
 

@@ -72,8 +72,8 @@ adds public code, and acceptance criteria.
 ### REQ-001-NSE: Compute the Nash-Sutcliffe efficiency (withdrawn)
 
 Withdrawn: this was the template's example requirement and does not apply
-to this project. The example code in `heat_equation.metrics` will be removed
-in a later change.
+to this project. Its example code, `heat_equation.metrics`, has been
+removed.
 
 ### REQ-002-SOLVER: Solve the 2D heat equation on a square plate
 

@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "heat_equation"
 dynamic = ["version"]
-description = "Example package for the Claude Code Python project template."
+description = "Simulate heat flow through a square plate with the 2D heat equation."
 readme = "README.md"
 authors = [
     { name = "Jason Regina", email = "jason.regina@noaa.gov" },
