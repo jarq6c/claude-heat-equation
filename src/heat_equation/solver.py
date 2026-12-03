@@ -9,13 +9,9 @@ from dataclasses import dataclass
 import numpy as np
 from numpy.typing import NDArray
 
-from heat_equation.constants import PLATE_SIDE_LENGTH
+from heat_equation.constants import PLATE_SIDE_LENGTH, RELATIVE_TOLERANCE
 
 __all__ = ["SimulationResult", "solve_heat_equation"]
-
-# Relative tolerance for checks that a ratio of inputs is a whole number, and
-# for the stability limit, so that floating-point rounding is not an error.
-_RELATIVE_TOLERANCE: float = 1e-9
 
 
 @dataclass(frozen=True)
@@ -167,7 +163,7 @@ def solve_heat_equation(
 
     inverse_spacing_sum = 1 / grid_spacing_x**2 + 1 / grid_spacing_y**2
     largest_stable_timestep = 1 / (2 * diffusivity * inverse_spacing_sum)
-    if timestep > largest_stable_timestep * (1 + _RELATIVE_TOLERANCE):
+    if timestep > largest_stable_timestep * (1 + RELATIVE_TOLERANCE):
         raise ValueError(
             f"timestep of {timestep} s is above the stability limit; the "
             f"largest stable timestep is {largest_stable_timestep} s."
@@ -216,7 +212,7 @@ def _whole_ratio(numerator: float, denominator: float, message: str) -> int:
     """
     ratio = numerator / denominator
     count = round(ratio)
-    if count < 1 or abs(ratio - count) > _RELATIVE_TOLERANCE * ratio:
+    if count < 1 or abs(ratio - count) > RELATIVE_TOLERANCE * ratio:
         raise ValueError(f"{message}; the ratio is {ratio}.")
     return count
 
