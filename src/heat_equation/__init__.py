@@ -1,7 +1,7 @@
-"""Example package for the Claude Code Python project template.
+"""Simulate heat flow through a square plate with the 2D heat equation.
 
-The package exists to show how a requirement in ``SPEC.md`` becomes tested
-code written to the conventions in ``STYLE.md``.
+The solver is in ``heat_equation.solver``. Shared constants, such as the plate
+size, are in ``heat_equation.constants``.
 """
 
 # The single source of the package version. hatchling reads it at build time;
